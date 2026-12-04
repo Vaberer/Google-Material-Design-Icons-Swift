@@ -1,0 +1,2 @@
+# Pinned so that tools/generate.py writes the same fonts on every machine (CI checks it).
+fonttools==4.69.1
