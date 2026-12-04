@@ -1,55 +1,63 @@
-# Google Material Design Icons Swift
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/banner-dark.png">
+  <img alt="Material Design Icons Swift: Google Material Symbols for SwiftUI and UIKit" src="resources/banner-light.png" width="100%">
+</picture>
 
-[![CI](https://github.com/Vaberer/Google-Material-Design-Icons-Swift/actions/workflows/ci.yml/badge.svg)](https://github.com/Vaberer/Google-Material-Design-Icons-Swift/actions/workflows/ci.yml)
-![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
-![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20visionOS-blue.svg)
-![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-2.0.0-brightgreen.svg)
+<p align="center">
+  <a href="https://github.com/Vaberer/Google-Material-Design-Icons-Swift/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Vaberer/Google-Material-Design-Icons-Swift/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <img alt="Platforms" src="https://img.shields.io/badge/iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20visionOS-blue">
+  <img alt="Material Symbols" src="https://img.shields.io/badge/Material%20Symbols-4%2C304%20icons-4285F4">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
+</p>
 
-Google's [Material Symbols](https://fonts.google.com/icons) for SwiftUI and UIKit: 4,300+ icons in three styles
-(outlined, rounded, sharp), filled or not, in seven weights. Type-safe and autocompleted, in Swift 6 with strict
-concurrency.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#swiftui">SwiftUI</a> ·
+  <a href="#uikit">UIKit</a> ·
+  <a href="#example-app">Example app</a> ·
+  <a href="MIGRATION.md">Migrating from 1.x</a>
+</p>
+
+All 4,304 [Google Material Symbols](https://fonts.google.com/icons) as type-safe Swift constants, in three styles,
+filled or outlined, in seven weights, with SwiftUI views and UIKit extensions. Autocomplete finds every icon,
+the compiler catches typos, and the fonts register themselves.
 
 ```swift
+import GoogleMaterialDesignIcons
+
 Text(gmd: .home)
 Text(gmd: .favorite, variant: .filled)
 Label("Settings", gmd: .settings)
 Text("Tap \(gmd: .add) to add a note")
 ```
 
-## What's new in 2.0
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/swiftui-dark.png">
+  <img alt="SwiftUI code next to the icons it renders" src="resources/swiftui-light.png" width="100%">
+</picture>
 
-- **Material Symbols** instead of the 2015 Material Icons font: 4,304 names instead of 794, the icons Google
-  updates today.
-- **Fill and weight**: `.filled`, `.weight(.bold)`, from thin (100) to bold (700), like SF Symbols. Material uses the
-  filled icon for a selected state, and a tab bar item does that for you.
-- **Three styles**: outlined in the main product, rounded and sharp as optional products, so your app ships only
-  the fonts it uses.
-- **SwiftUI**: `Text(gmd:)`, `Image(gmd:)`, `Label(_:gmd:)`, `GMDIconView` with environment modifiers, and icons
-  inside localized text. Icons scale with **Dynamic Type**.
-- **Swift 6**, strict concurrency, iOS 15+, also macOS 12+, tvOS 15+ and visionOS.
-- **Swift Package Manager**, and still CocoaPods.
-- **Generated, never edited by hand**: the icon list and the fonts come from the official
-  [google/material-design-icons](https://github.com/google/material-design-icons) repository through
-  [`tools/generate.py`](tools/generate.py), and CI checks that they are up to date.
-- **UIKit extensions** for `UILabel`, `UIButton` (also with `UIButton.Configuration`), `UIBarButtonItem`,
-  `UITabBarItem` and `UIImageView`. The 1.x `GMDType` names still compile with deprecation warnings that point to
-  the new names. See [MIGRATION.md](MIGRATION.md).
-- Icons have **accessibility labels** and follow `tintColor` / `foregroundStyle`.
+## Features
 
-## Requirements
-
-- Xcode 16 or newer (Swift 6). Tested with Xcode 27.2.
-- iOS 15, macOS 12, tvOS 15 or visionOS 1. The UIKit extensions are available where UIKit is.
+- **Every Material Symbol, type-safe**: `GMD.Icon`, named like on fonts.google.com/icons.
+- **Style, fill and weight**: outlined, rounded or sharp, filled or not, thin (100) to bold (700), like SF Symbols.
+- **SwiftUI**: `Text(gmd:)`, `Image(gmd:)`, `Label(_:gmd:)`, `GMDIconView`, icons inside localized text.
+- **UIKit**: images, labels, buttons (also with `UIButton.Configuration`), bar and tab bar items, image views.
+- **Accessible**: every icon has a VoiceOver label and scales with Dynamic Type.
+- **Swift 6** with strict concurrency, no dependencies, no `Info.plist` setup.
+- **Always current**: the icon list and the fonts are generated from Google's repository, and CI checks them.
 
 ## Installation
 
 ### Swift Package Manager
 
-In Xcode: **File › Add Package Dependencies…**, enter `https://github.com/Vaberer/Google-Material-Design-Icons-Swift`
-and add the `GoogleMaterialDesignIcons` product to your target.
+In Xcode choose **File › Add Package Dependencies…** and enter:
 
-Or in `Package.swift`:
+```
+https://github.com/Vaberer/Google-Material-Design-Icons-Swift
+```
+
+Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
@@ -58,135 +66,181 @@ dependencies: [
 targets: [
     .target(name: "MyApp", dependencies: [
         .product(name: "GoogleMaterialDesignIcons", package: "Google-Material-Design-Icons-Swift"),
-        // Optional, only if you use them:
-        .product(name: "GoogleMaterialDesignIconsRounded", package: "Google-Material-Design-Icons-Swift"),
-        .product(name: "GoogleMaterialDesignIconsSharp", package: "Google-Material-Design-Icons-Swift"),
     ]),
 ]
 ```
 
-```swift
-import GoogleMaterialDesignIcons
-import GoogleMaterialDesignIconsRounded   // adds GMD.Style.rounded
-```
+Each style is one font. Outlined comes with the main product; add rounded or sharp only if you use them:
 
 | Product | Adds | App size |
 |---|---|---|
-| `GoogleMaterialDesignIcons` | icons, SwiftUI and UIKit API, outlined style | about 3.1 MB |
-| `GoogleMaterialDesignIconsRounded` | `GMD.Style.rounded` | about 4.2 MB |
-| `GoogleMaterialDesignIconsSharp` | `GMD.Style.sharp` | about 2.6 MB |
+| `GoogleMaterialDesignIcons` | icons, SwiftUI and UIKit API, `.outlined` | 3.1 MB |
+| `GoogleMaterialDesignIconsRounded` | `GMD.Style.rounded` | 4.2 MB |
+| `GoogleMaterialDesignIconsSharp` | `GMD.Style.sharp` | 2.6 MB |
+
+| Requirement | Version |
+|---|---|
+| Xcode | 16 or newer (Swift 6), tested with 27.2 |
+| iOS / iPadOS | 15+ |
+| macOS | 12+ (SwiftUI) |
+| tvOS | 15+ |
+| visionOS | 1+ |
 
 ### CocoaPods
 
+> [!NOTE]
+> The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)
+> and ends at 1.0.1. Install 2.x from the Git tag, or switch to Swift Package Manager.
+
 ```ruby
-pod 'Google-Material-Design-Icons-Swift', '~> 2.0'                  # outlined
-pod 'Google-Material-Design-Icons-Swift/Rounded', '~> 2.0'          # optional
-pod 'Google-Material-Design-Icons-Swift/Sharp', '~> 2.0'            # optional
+pod 'Google-Material-Design-Icons-Swift',
+    :git => 'https://github.com/Vaberer/Google-Material-Design-Icons-Swift.git',
+    :tag => '2.0.0'
 ```
 
-```swift
-import Google_Material_Design_Icons_Swift
-```
-
-The CocoaPods trunk announced that it will
-[stop accepting new versions](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). Until it does, new versions are
-published there too. After that, Swift Package Manager is the way to get updates, or point CocoaPods to the
-repository: `pod 'Google-Material-Design-Icons-Swift', :git => 'https://github.com/Vaberer/Google-Material-Design-Icons-Swift.git', :tag => '2.0.0'`.
-
-The fonts are registered automatically the first time you use an icon. There is nothing to add to `Info.plist`.
+Rounded and sharp are the subspecs `Google-Material-Design-Icons-Swift/Rounded` and `/Sharp`.
+With CocoaPods the module is `Google_Material_Design_Icons_Swift`.
 
 ## Icons
 
-Every icon is a constant of `GMD.Icon`, named like on [fonts.google.com/icons](https://fonts.google.com/icons)
-in camelCase:
+An icon is a constant of `GMD.Icon`: the Material Symbols name in camelCase. A `GMD.Variant` says how it is
+drawn, and every API takes both.
+
+| Material Symbols | Swift |
+|---|---|
+| `home` | `.home` |
+| `arrow_back` | `.arrowBack` |
+| `3d_rotation` | `._3dRotation` (names that start with a digit get an underscore) |
+| `favorite`, filled | `.favorite` with `variant: .filled` |
+| `settings`, rounded, bold | `.settings` with `variant: .init(style: .rounded, weight: .bold)` |
 
 ```swift
-let icon: GMD.Icon = .arrowBack          // "arrow_back"
-GMD.Icon._3dRotation                     // names that start with a digit get an underscore
-GMD.Icon(name: "arrow_back")             // lookup by name, nil if unknown
-GMD.Icon.allCases.count                  // 4304
-icon.label                               // "Arrow back", the accessibility label
+let icon: GMD.Icon = .arrowBack
+icon.label                                     // "Arrow back", the VoiceOver label
+GMD.Icon(name: "arrow_back")                   // from a string
+GMD.Icon.allCases                              // all 4,304
+
+GMD.Variant.filled.weight(.semibold)           // outlined, filled, semibold
+GMD.Variant(style: .rounded, fill: true)       // needs GoogleMaterialDesignIconsRounded
 ```
 
-### Style, fill and weight
-
-`GMD.Variant` says how an icon is drawn. Every API takes one and defaults to outlined, not filled, regular:
-
-```swift
-GMD.Variant()                                    // outlined, regular
-GMD.Variant.filled                               // outlined, filled
-GMD.Variant.filled.weight(.bold)                 // outlined, filled, bold
-GMD.Variant(style: .rounded, weight: .light)     // needs GoogleMaterialDesignIconsRounded
-```
-
-Some names are aliases of one glyph: `favorite_border` draws the same heart as `favorite`. Use `fill` to get the
-filled heart.
+Some names are aliases of one glyph: `favorite_border` draws the same heart as `favorite`. Use `fill` for the
+filled one. Find icons on [fonts.google.com/icons](https://fonts.google.com/icons) or in the [example app](#example-app).
 
 ## SwiftUI
 
+An icon is text, so it takes the foreground style and scales with Dynamic Type.
+
 ```swift
-Text(gmd: .home)                                         // 24 pt, scales with Dynamic Type
+Text(gmd: .home)
 Text(gmd: .favorite, size: 28, variant: .filled)
     .foregroundStyle(.pink)
-Text("Tap \(gmd: .add) to add a note")                   // inside localized text
-Label("Settings", gmd: .settings)
-Image(gmd: .photoCamera, size: 28)                       // where an Image is required, for example tabItem
 
+// Inside text, also localized
+Text("Tap \(gmd: .add) to add a note")
+
+Label("Settings", gmd: .settings)
+
+// Size, color, fill and weight for a group of icons
 HStack {
     GMDIconView(.bolt)
     GMDIconView(.eco)
 }
-.gmdIcon(size: 30, relativeTo: .title, color: .green)    // size and color of all GMDIconViews inside
-.gmdIconFill()                                           // fill, weight or the whole variant
+.gmdIcon(size: 30, relativeTo: .title, color: .green)
+.gmdIconFill()
 .gmdIconWeight(.semibold)
-```
 
-`Font.materialSymbols(size:relativeTo:variant:)` is the font itself, for your own `Text`.
+// Where an Image is required, for example a tab item: a template image
+Image(gmd: .photoCamera, size: 28)
+
+// The font itself
+Font.materialSymbols(size: 20, variant: .filled)
+```
 
 ## UIKit
 
-### UIImage
-
 ```swift
-let image = UIImage(gmd: .home, size: CGSize(width: 30, height: 30), color: .systemBlue)
-let template = UIImage.gmd(.settings, size: 24, variant: .filled)   // follows tintColor
+imageView.image = .gmd(.notifications, size: 24)        // template image, follows tintColor
+
+label.gmdIcon = .home
+label.setGMDText(prefixText: "Made with ", icon: .favorite, postfixText: " in Swift", size: 17, variant: .filled)
+
+button.setGMDIcon(.send, size: 20, variant: .filled)
+navigationItem.rightBarButtonItem = UIBarButtonItem(gmd: .add, primaryAction: UIAction { _ in })
+tabBarItem = UITabBarItem(title: "Home", gmd: .home)    // filled when selected
 ```
 
-### UILabel
+<details>
+<summary><b>UIImage</b>: size, colors, template</summary>
+
+```swift
+UIImage(gmd: .home, size: CGSize(width: 30, height: 30), color: .systemBlue)
+UIImage(gmd: .home, size: CGSize(width: 30, height: 30), variant: .filled, color: .white, backgroundColor: .black)
+
+// Square template image that follows tintColor
+UIImage.gmd(.settings, size: 24, variant: .init(style: .rounded))
+```
+</details>
+
+<details>
+<summary><b>UILabel</b> and <b>UIButton</b>: icon, text with icon, colors</summary>
 
 ```swift
 label.gmdIcon = .home                                   // keeps the label's point size
+label.gmdIcon = nil                                     // remove the icon
 label.setGMDIcon(.home, size: 30, variant: .filled)
-label.textColor = .systemRed
 
+// Text with an icon. The icon is centered on the text, and it can have its own color.
 label.setGMDText(prefixText: "Made with ", icon: .favorite, postfixText: " in Swift",
-                 size: 17, variant: .filled, iconColor: .systemRed)
-```
+                 size: 17, iconSize: 22, variant: .filled, iconColor: .systemRed)
 
-### UIButton
-
-```swift
-button.setGMDIcon(.send, size: 20, variant: .filled)   // image, also for buttons with a configuration
+button.setGMDIcon(.send)                                // image, also with UIButton.Configuration
+button.setGMDIcon(.send, size: 28, variant: .filled, for: .normal)
+button.setGMDIcon(nil)                                  // remove the icon
 button.setGMDText(prefixText: "", icon: .send, postfixText: " Send", size: 17)
 ```
+</details>
 
-### UIBarButtonItem, UITabBarItem, UIImageView
+<details>
+<summary><b>Bars and image views</b>: UIBarButtonItem, UITabBarItem, UIImageView</summary>
 
 ```swift
-navigationItem.rightBarButtonItem = UIBarButtonItem(gmd: .add, primaryAction: UIAction { _ in })
+UIBarButtonItem(gmd: .menu, target: self, action: #selector(openMenu))
 barButtonItem.setGMDIcon(.menu)                         // template image, follows tintColor
 
-tabBarItem = UITabBarItem(title: "Home", gmd: .home)    // filled when selected
-tabBarItem.setGMDIcon(.home, filledWhenSelected: true)
+UITabBarItem(title: "Home", gmd: .home)                 // outlined, filled when selected
+tabBarItem.setGMDIcon(.home, filledWhenSelected: true)  // works on any UIBarItem
 
 imageView.setGMDIcon(.cloudDone, size: 48, variant: .init(style: .rounded, fill: true))
 ```
+</details>
 
 ## Example app
 
-[`Example/`](Example) is a SwiftUI app with a searchable gallery of all icons, with a picker for style, fill and
-weight (tap an icon for the code), and the examples above. Open `Example/MaterialIconsExample.xcodeproj` and run it.
-The project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `Example/project.yml`.
+[`Example/`](Example) is a SwiftUI app with a searchable gallery of every icon, with pickers for style, fill
+and weight (tap an icon for its code), and the examples from this README.
+Open `Example/MaterialIconsExample.xcodeproj` and run it.
+
+## Migrating from 1.x
+
+> [!TIP]
+> 1.x code compiles again once the Swift 2 syntax is fixed. Each deprecation warning names the replacement.
+
+<details>
+<summary><b>The most common changes</b></summary>
+
+| 1.x | 2.0 |
+|---|---|
+| `GMDType.GMDPublic` | `.public` |
+| `GMDType.GMD3DRotation` | `._3dRotation` |
+| `GMDType.GMDFavorite` (filled) | `.favorite` with `variant: .filled` |
+| `label.GMDIcon = …` | `label.gmdIcon = …` |
+| `button.setGMDIcon(.GMDPublic, forState: .Normal)` | `button.setGMDIcon(.public)` |
+| `pod 'Google-Material-Design-Icons-Swift', '~> 1.0'` | Swift Package Manager, or CocoaPods from the Git tag |
+
+1.x drew filled icons, Material Symbols are outlined by default: pass `variant: .filled` to keep the old look.
+All 794 icons of 1.x are mapped. Full guide: [MIGRATION.md](MIGRATION.md).
+</details>
 
 ## Updating Material Symbols
 
@@ -197,37 +251,37 @@ tools/update-material-symbols.sh            # latest commit of google/material-d
 tools/update-material-symbols.sh 10ecc14…   # a given commit
 ```
 
-Google does not tag releases of Material Symbols, so the generated code records the commit it comes from. The
-script downloads the variable fonts and their `.codepoints` files at that commit and runs
-[`tools/generate.py`](tools/generate.py) with the pinned [fontTools](https://github.com/fonttools/fonttools). The
-generator:
+Google does not tag Material Symbols releases, so the generated code records the commit it comes from. The script
+downloads the variable fonts and their `.codepoints` files and runs [`tools/generate.py`](tools/generate.py) with a
+pinned [fontTools](https://github.com/fonttools/fonttools), which:
 
 1. reads the icon names and code points from the official `.codepoints` files,
 2. makes each font about 70 % smaller by pinning the grade and optical size axes (fill and weight stay),
-3. adds a named font instance for every weight with and without fill (`MaterialSymbolsOutlined-BoldFill`), so the
-   fonts work with `UIFont(name:size:)` and SwiftUI's `Font.custom(_:size:relativeTo:)`, Dynamic Type included,
-4. writes `Sources/GoogleMaterialDesignIcons/Generated`.
+3. adds a named instance for every weight with and without fill (`MaterialSymbolsOutlined-BoldFill`), so the fonts
+   work with `UIFont(name:size:)` and `Font.custom(_:size:relativeTo:)`, Dynamic Type included,
+4. writes [`Sources/GoogleMaterialDesignIcons/Generated`](Sources/GoogleMaterialDesignIcons/Generated).
 
-CI runs it again and fails if the result differs from the repository.
+CI runs it again and fails if anything differs.
 
-## Migrating from 1.x
+## Contributing
 
-1.x was written in Swift 2 and does not compile with a current Xcode. 2.0 keeps the 1.x names: `GMDType` and the
-old methods are still there, deprecated, and map the 794 icons of 1.x to Material Symbols, filled like 1.x drew
-them (`.GMDPublic` → `.public`, `.GMDStarBorder` → `.starBorder`). Fix the warnings one by one, or read
-[MIGRATION.md](MIGRATION.md).
+Issues and pull requests are welcome. Run the tests with `swift test` (macOS) or
+`xcodebuild test -scheme Google-Material-Design-Icons-Swift-Package -destination 'platform=iOS Simulator,name=iPhone 17'`.
+Changes to the icon list go into [`tools/generate.py`](tools/generate.py), not into the generated files.
+The README images are rendered with SwiftUI by [`tools/ReadmeImages`](tools/ReadmeImages):
+`swift run --package-path tools/ReadmeImages ReadmeImages resources`.
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
-## Licenses
+## License
 
 - **Google-Material-Design-Icons-Swift** (the Swift code): [MIT](LICENSE), © 2015–2026 Patrik Vaberer.
 - **Material Symbols** by Google: [Apache License 2.0](Sources/GoogleMaterialDesignIcons/Resources/LICENSE-MaterialSymbols.txt),
-  also included in the package and the pod. The bundled fonts are modified as described in
-  [Updating Material Symbols](#updating-material-symbols) (axes pinned, named instances added).
+  shipped with each font. The bundled fonts are modified as described in
+  [Updating Material Symbols](#updating-material-symbols), and the fonts say so in their name table.
 
-This project is not affiliated with or endorsed by Google.
+Material Symbols and Material Design are by Google. This project is not affiliated with or endorsed by Google.
 
 ## Author
 
-Patrik Vaberer · [LinkedIn](https://www.linkedin.com/in/vaberer) · [GitHub](https://github.com/Vaberer)
-
-Version 2.0 was modernized with the help of [Claude Code](https://claude.com/claude-code).
+Made by [Patrik Vaberer](https://www.linkedin.com/in/vaberer). Version 2.0 was modernized with
+[Claude Code](https://claude.com/claude-code).

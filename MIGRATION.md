@@ -8,8 +8,9 @@ deprecated, so after you fix the Swift 2 syntax your code compiles again and the
 
 - **Swift Package Manager**: add `https://github.com/Vaberer/Google-Material-Design-Icons-Swift` from `2.0.0` and
   `import GoogleMaterialDesignIcons`.
-- **CocoaPods**: `pod 'Google-Material-Design-Icons-Swift', '~> 2.0'`, the import stays
-  `import Google_Material_Design_Icons_Swift`.
+- **CocoaPods**: the trunk is read-only since December 2, 2026, so install 2.x from the Git tag:
+  `pod 'Google-Material-Design-Icons-Swift', :git => 'https://github.com/Vaberer/Google-Material-Design-Icons-Swift.git', :tag => '2.0.0'`.
+  The import stays `import Google_Material_Design_Icons_Swift`.
 - Remove `GMDIcons.ttf` from your target and from `UIAppFonts` in `Info.plist` if you installed 1.x by hand.
   2.0 registers its fonts itself.
 - Minimum versions: iOS 15 and Swift 6 (Xcode 16).

@@ -34,9 +34,13 @@ extension Text {
 extension LocalizedStringKey.StringInterpolation {
     /// An icon inside localized text: `Text("Tap \(gmd: .add) to add a note")`.
     ///
+    /// The icon is centered on the capital letters of the text around it.
+    ///
     /// - Parameter size: point size of the icon; 17 pt (body) when `nil`.
     public mutating func appendInterpolation(gmd icon: GMD.Icon, size: CGFloat? = nil, variant: GMD.Variant = .default) {
-        appendInterpolation(Text(gmd: icon, size: size ?? 17, variant: variant))
+        let size = size ?? 17
+        // The glyphs are centered at half the em above the baseline, capital letters at about 0.35 em.
+        appendInterpolation(Text(gmd: icon, size: size, variant: variant).baselineOffset(-0.15 * size))
     }
 }
 
